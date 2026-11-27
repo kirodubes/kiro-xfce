@@ -11,7 +11,9 @@
 - **The Kiro wallpaper on a screen connected to a second GPU.** The desktop default lists a wallpaper per monitor
   name (about 70 names), but not `HDMI-1-1` / `HDMI-1-2`, the names X gives outputs of a second GPU (riker's BenQ on
   the motherboard HDMI next to an RTX 2060). That screen got XFCE's own wallpaper. Both names now have the same six
-  workspaces with the Kiro wallpaper as `HDMI-1-0`.
+  workspaces with the Kiro wallpaper as `HDMI-1-0`. Later the same evening `HDMI-1-3` and `HDMI-1-4` too: DRM numbers
+  HDMI connectors across all GPUs in driver load order, so once the NVIDIA driver loaded first (early KMS) riker's
+  BenQ became `HDMI-A-3` → X's `HDMI-1-3`.
 
 ### Technical Details
 - Only the shipped default in `/etc/skel` changes, so new installs get it. The Ohmychadwm Tweak Tool sets it once
