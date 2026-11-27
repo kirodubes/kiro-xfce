@@ -8,6 +8,10 @@
   through the graphics driver; on riker (two screens on an RTX 2060, one on the motherboard HDMI) the screen on the
   other GPU never got it and stayed on, while DPMS sleep reached all three. ohmychadwm starts the same
   xfce4-power-manager, so both desktops get it. Turning off after 60 / 45 minutes is unchanged.
+- **The Kiro wallpaper on a screen connected to a second GPU.** The desktop default lists a wallpaper per monitor
+  name (about 70 names), but not `HDMI-1-1` / `HDMI-1-2`, the names X gives outputs of a second GPU (riker's BenQ on
+  the motherboard HDMI next to an RTX 2060). That screen got XFCE's own wallpaper. Both names now have the same six
+  workspaces with the Kiro wallpaper as `HDMI-1-0`.
 
 ### Technical Details
 - Only the shipped default in `/etc/skel` changes, so new installs get it. The Ohmychadwm Tweak Tool sets it once
@@ -15,6 +19,7 @@
 
 ### Files Modified
 - `etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-power-manager.xml`
+- `etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml` (two monitor blocks copied from `HDMI-1-0`)
 - `CHANGELOG.md`
 
 ## 2026.11.07
