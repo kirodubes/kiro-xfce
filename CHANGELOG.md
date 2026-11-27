@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026.11.27
+
+### What Changed
+- **Screens really switch off after 15 minutes**, on AC and on battery. The power manager blanked them after 15
+  minutes but only put them to sleep after 30 (`dpms-on-ac-sleep`, `dpms-on-battery-sleep` 30 → 15). Blanking goes
+  through the graphics driver; on riker (two screens on an RTX 2060, one on the motherboard HDMI) the screen on the
+  other GPU never got it and stayed on, while DPMS sleep reached all three. ohmychadwm starts the same
+  xfce4-power-manager, so both desktops get it. Turning off after 60 / 45 minutes is unchanged.
+
+### Technical Details
+- Only the shipped default in `/etc/skel` changes, so new installs get it. The Ohmychadwm Tweak Tool sets it once
+  for existing users who still have the old 30 (blank 15, sleep 30); anyone with their own values keeps them.
+
+### Files Modified
+- `etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-power-manager.xml`
+- `CHANGELOG.md`
+
 ## 2026.11.07
 
 ### What Changed
