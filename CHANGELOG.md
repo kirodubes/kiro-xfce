@@ -30,7 +30,8 @@
   xfce4-screensaver's blanking, a console switch, `xfdesktop --reload`, restarting the panel, toggling the compositor.
 - Tested on riker: rounds 1, 2, 6, 7 black; compositor off pass; `xfwm4 --replace` pass after logout/login
   (rounds 9, 10) but black after a reboot (round 11); `glxinfo -B` on a black screen brought it back (round 12).
-  The glxinfo version still needs passes after fresh reboots.
+  The glxinfo version (26.12-03) passed 3 of 3 rounds, each after a fresh reboot + login + suspend (full desktop on
+  all three screens, xfwm4 not restarted).
 
 ### Files Modified
 - `usr/bin/kiro-xfce-resume-redraw` (new)
