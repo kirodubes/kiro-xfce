@@ -1,5 +1,32 @@
 # Changelog
 
+## 2026.12.03
+
+### What Changed
+- **The desktop comes back after waking from sleep on NVIDIA.** On riker (RTX 2060, driver 620, three screens) the
+  first suspend of an XFCE session woke up to three black screens with only the mouse cursor; keys did nothing, only
+  opening a new window (Ctrl+Alt+T) brought the picture back. The cause is xfwm4's compositor, which draws nothing
+  after that resume: with the compositor off the desktop came back fine. Rather than switching the compositor off
+  (shadows and transparency gone for everyone), a small helper now restarts xfwm4 right after every wake, so the
+  look stays the same. Found while testing the Kiro 26.12.03 ISO.
+
+### Technical Details
+- `usr/bin/kiro-xfce-resume-redraw` runs inside the session (started from `/etc/xdg/autostart`, XFCE only), listens
+  to logind's `PrepareForSleep` signal with `gdbus monitor --system`, and on `false` (woke up) waits 2 s and runs
+  `xfwm4 --replace`, only when `/general/use_compositing` is on. It lives in `/etc/xdg`, so existing users get it
+  on their next login too, not only new installs.
+- Plain `#!/bin/sh`, silent, always exits 0: it runs inside a login (listed in Kiro-HQ `TEMPLATE_EXCLUSIONS.md`).
+- Ruled out on riker before this: NVIDIA's own sleep services (no effect: driver 620 open runs with
+  `UseKernelSuspendNotifiers=1`, so `nvidia-sleep.sh` exits at once), xfwm4 `vblank_mode=xpresent`, X's and
+  xfce4-screensaver's blanking, a console switch, `xfdesktop --reload`, restarting the panel, toggling the compositor.
+- Tested on riker: rounds 1, 2, 6, 7 black; compositor off pass; compositor on + this helper pass (xfwm4 restarted
+  2 s after the wake).
+
+### Files Modified
+- `usr/bin/kiro-xfce-resume-redraw` (new)
+- `etc/xdg/autostart/kiro-xfce-resume-redraw.desktop` (new)
+- `CHANGELOG.md`
+
 ## 2026.11.27
 
 ### What Changed

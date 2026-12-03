@@ -1,0 +1,30 @@
+#!/bin/sh
+#####################################################################
+# Author    : Erik Dubois
+# Website   : https://kiroproject.be
+#####################################################################
+#   DO NOT JUST RUN THIS. EXAMINE AND JUDGE. RUN AT YOUR OWN RISK.
+#
+# Purpose: runs inside an XFCE session (started from /etc/xdg/autostart),
+#   waits for logind's "woke up from sleep" signal and then restarts
+#   xfwm4 (xfwm4 --replace) when its compositor is on.
+# Why: on NVIDIA 620 the xfwm4 4.20 compositor draws nothing after the first
+#   resume of a session (black screens, only the cursor) until a new window
+#   opens. Found on riker (RTX 2060), Kiro 26.12.03, 2026-12-03.
+#####################################################################
+
+command -v gdbus >/dev/null 2>&1 || exit 0
+
+gdbus monitor --system --dest org.freedesktop.login1 --object-path /org/freedesktop/login1 2>/dev/null |
+while read -r line; do
+	case "$line" in
+		*PrepareForSleep*false*)
+			[ "$(xfconf-query -c xfwm4 -p /general/use_compositing 2>/dev/null)" = "true" ] || continue
+			# give the driver a moment to bring the screens back before xfwm4 redraws
+			sleep 2
+			setsid -f xfwm4 --replace >/dev/null 2>&1
+			;;
+	esac
+done
+
+exit 0

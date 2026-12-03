@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Kiro XFCE resume redraw
+Comment=Redraws the XFCE desktop after waking from sleep
+Exec=/usr/bin/kiro-xfce-resume-redraw
+OnlyShowIn=XFCE;
+NoDisplay=true
