@@ -16,6 +16,11 @@
   `xfwm4 --replace`, only when `/general/use_compositing` is on. It lives in `/etc/xdg`, so existing users get it
   on their next login too, not only new installs.
 - Plain `#!/bin/sh`, silent, always exits 0: it runs inside a login (listed in Kiro-HQ `TEMPLATE_EXCLUSIONS.md`).
+- **It ends with the X session.** The first version (26.12-01) kept running after logout, because `gdbus monitor`
+  never stops by itself. That kept the old login "closing" and its xfconfd alive, so the next login got stale
+  settings: on picard, XFCE installed through ATT kept XFCE's stock look after a logout/login. Now `gdbus` writes
+  into a fifo and `xprop -root -spy` watches X; when X goes away it kills `gdbus` and the helper exits (checked
+  with Xvfb). `xprop` comes with at-spi2-core, so every GTK desktop has it.
 - Ruled out on riker before this: NVIDIA's own sleep services (no effect: driver 620 open runs with
   `UseKernelSuspendNotifiers=1`, so `nvidia-sleep.sh` exits at once), xfwm4 `vblank_mode=xpresent`, X's and
   xfce4-screensaver's blanking, a console switch, `xfdesktop --reload`, restarting the panel, toggling the compositor.
