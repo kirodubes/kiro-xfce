@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026.12.08
+
+### What Changed
+- **Own "Kiro Xfce" login entry.** It creates a missing `~/.config/xfce4` at login; the plain upstream Xfce entries (X11 and Wayland) are hidden by a pacman hook.
+
+### Technical Details
+- Promoted from the testing twin kiro-xfce-nemesis (53f164d): its tested files copied in, not merged, so the twin's docs and package name stay there.
+- Recipe (KIRO-PKG-BUILD-APPS): the new hide/seed steps in `readme.install`.
+- Tested on the twin on picard and riker (logins as new and existing users, break test, ATT install test 2026-12-08).
+
+### Files Modified
+- `usr/bin/kiro-xfce-hide-upstream-session`
+- `usr/bin/kiro-xfce-session`
+- `usr/share/libalpm/hooks/kiro-xfce-hide-upstream-session.hook`
+- `usr/share/xsessions/kiro-xfce.desktop`
+
 ## 2026.12.03
 
 ### What Changed
