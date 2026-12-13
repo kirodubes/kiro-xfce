@@ -3,22 +3,26 @@
 ## 2026.12.13
 
 ### What Changed
-- **Ctrl+Alt+H shows KiroTux XFCE Premium.** On the free Kiro it opens an offline slideshow of the app in the
-  browser: every tab in sidebar order, then all 190 looks (50 ready-made, 140 seasonal), with a "Get KiroTux XFCE on
-  Ko-fi" button. When the app is installed (KiroTux XFCE), the same key opens the app itself. Erik, 2026-12-12: "create
+- **Ctrl+Alt+H shows KiroTux XFCE Premium.** On the free Kiro it opens an offline page about the app in the
+  browser: at the top a list of links to every tab and every look, then all 200 to scroll through (the 10 tabs in
+  sidebar order, the 50 ready-made looks, the 140 seasonal ones), with a "Get KiroTux XFCE on Ko-fi" button. Without
+  a web browser a notification says so (Erik asked; first a slideshow with a drop-down, which Erik found "silly"). When the app is installed (KiroTux XFCE), the same key opens the app itself. Erik, 2026-12-12: "create
   something for the free kiro to promote the app … when on kirotux xfce it launches the app". The key used to open
   ohmychadwm-tweak-tool in XFCE; the ohmychadwm session keeps its own Ctrl+Alt+H for it. Only new users (or a skel
   reset) get the new binding. The same change is in the twin kiro-xfce-nemesis.
 
 ### Technical Details
-- `usr/bin/kiro-xfce-premium-key`: `exec kirotux-xfce-premium` when `command -v` finds it, else `xdg-open
-  /usr/share/kiro-xfce/kirotux-xfce-premium/index.html`. Listed in Kiro-HQ's TEMPLATE_EXCLUSIONS (key launcher, like
+- `usr/bin/kiro-xfce-premium-key`: `exec kirotux-xfce-premium` when `command -v` finds it, else the page in a real
+  browser found the kiro-news way (`find_browser`: the default browser, else a `Categories=WebBrowser` .desktop whose
+  program exists, skipping exo-open/xdg-open), opened with `gio launch`; no browser → `notify-send` "No web browser
+  found". Plain `xdg-open` would hand the page to Mousepad, which shows the source. Listed in Kiro-HQ's TEMPLATE_EXCLUSIONS (key launcher, like
   kiro-premium-hint). No premium code in this repo: only the check and pictures.
 - The page is built by `tools/make-premium-page.py` (not packaged) from template `tools/premium-page.html`: the tab
   screenshots (1920x1080, Kiro look, app maximized, taken on the KiroTux XFCE VM with the app's `--page` option; kept
   in `Kiro-HQ/Kirotux/xfce-premium-tabs/`) at 1600 px, and the app's own preview of every look at 800 px (9.8 MB in all), with each
-  look's name and description read from the private app's look data. Inline CSS/JS, works offline; only the Ko-fi link
-  (`ko-fi.com/s/fa65c1dbc5`) goes online; it opens in a new tab (Erik), so the slideshow stays open. Arrow keys, side buttons and a group menu step through it. English only.
+  look's name and description read from the private app's look data. Inline CSS, no JavaScript, works offline; images load lazily;
+  a link list (`nav`) jumps to each group and item, a fixed "Top" button goes back. Only the Ko-fi link
+  (`ko-fi.com/s/fa65c1dbc5`) goes online; it opens in a new tab (Erik), so the page stays open. English only.
 - `xfce4-keyboard-shortcuts.xml`: `<Primary><Alt>h` → `kiro-xfce-premium-key`; `keybindings.txt` follows.
 
 ### Files Modified
