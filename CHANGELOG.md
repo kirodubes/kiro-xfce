@@ -1,5 +1,32 @@
 # Changelog
 
+## 2026.12.13
+
+### What Changed
+- **Ctrl+Alt+H shows KiroTux XFCE Premium.** On the free Kiro it opens an offline slideshow of the app in the
+  browser: every tab in sidebar order, then all 190 looks (50 ready-made, 140 seasonal), with a "Get KiroTux XFCE on
+  Ko-fi" button. When the app is installed (KiroTux XFCE), the same key opens the app itself. Erik, 2026-12-12: "create
+  something for the free kiro to promote the app … when on kirotux xfce it launches the app". The key used to open
+  ohmychadwm-tweak-tool in XFCE; the ohmychadwm session keeps its own Ctrl+Alt+H for it. Only new users (or a skel
+  reset) get the new binding. The same change is in the twin kiro-xfce-nemesis.
+
+### Technical Details
+- `usr/bin/kiro-xfce-premium-key`: `exec kirotux-xfce-premium` when `command -v` finds it, else `xdg-open
+  /usr/share/kiro-xfce/kirotux-xfce-premium/index.html`. Listed in Kiro-HQ's TEMPLATE_EXCLUSIONS (key launcher, like
+  kiro-premium-hint). No premium code in this repo: only the check and pictures.
+- The page is built by `tools/make-premium-page.py` (not packaged) from template `tools/premium-page.html`: the tab
+  screenshots (1920x1080, Kiro look, app maximized, taken on the KiroTux XFCE VM with the app's `--page` option; kept
+  in `Kiro-HQ/Kirotux/xfce-premium-tabs/`) at 1600 px, and the app's own preview of every look at 800 px (9.8 MB in all), with each
+  look's name and description read from the private app's look data. Inline CSS/JS, works offline; only the Ko-fi link
+  (`ko-fi.com/s/fa65c1dbc5`) goes online. Arrow keys, side buttons and a group menu step through it. English only.
+- `xfce4-keyboard-shortcuts.xml`: `<Primary><Alt>h` → `kiro-xfce-premium-key`; `keybindings.txt` follows.
+
+### Files Modified
+- `usr/bin/kiro-xfce-premium-key` (new), `usr/share/kiro-xfce/kirotux-xfce-premium/` (new),
+  `tools/make-premium-page.py` (new), `tools/premium-page.html` (new)
+- `etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard-shortcuts.xml`,
+  `etc/skel/.config/xfce4/keybindings.txt`, `CHANGELOG.md`
+
 ## 2026.12.11
 
 ### What Changed
