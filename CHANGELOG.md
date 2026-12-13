@@ -18,7 +18,7 @@
   screenshots (1920x1080, Kiro look, app maximized, taken on the KiroTux XFCE VM with the app's `--page` option; kept
   in `Kiro-HQ/Kirotux/xfce-premium-tabs/`) at 1600 px, and the app's own preview of every look at 800 px (9.8 MB in all), with each
   look's name and description read from the private app's look data. Inline CSS/JS, works offline; only the Ko-fi link
-  (`ko-fi.com/s/fa65c1dbc5`) goes online. Arrow keys, side buttons and a group menu step through it. English only.
+  (`ko-fi.com/s/fa65c1dbc5`) goes online; it opens in a new tab (Erik), so the slideshow stays open. Arrow keys, side buttons and a group menu step through it. English only.
 - `xfce4-keyboard-shortcuts.xml`: `<Primary><Alt>h` → `kiro-xfce-premium-key`; `keybindings.txt` follows.
 
 ### Files Modified
