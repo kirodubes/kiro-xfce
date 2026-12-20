@@ -15,6 +15,7 @@
   install (QEMU); with the fix the old login closes, the user manager stops and the next login starts a fresh
   xfconfd. The applet itself stays, so print jobs still show in the tray. Existing users get it on update (no skel
   step). The same change is in the twin kiro-xfce-nemesis.
+- **Super+Ctrl+Shift+G opens the Gaming Tweak Tool.** The key runs `gaming-tweak-tool`; when the paid Premium is installed the same command opens Premium. It sits next to Super+Ctrl+S (kiro-keybindings) and is listed in the keybindings cheatsheet.
 
 ### Technical Details
 - `usr/bin/kiro-xfce-dpms-sleep-15` starts from `/etc/xdg/autostart` (XFCE only), reads `blank-on-<power>` and
@@ -32,12 +33,14 @@
 - Test (VM kiro-release): before, after logout `session-N.scope` held only `applet.py` in State=closing and the old
   xfconfd lived on; after, the old session is gone, and after a 25 s pause the next login has a new user manager and
   xfconfd. A login within logind's 10 s stop delay keeps the user manager (and xfconfd) by design.
+- Added in the same syntax as the existing `kiro-keybindings` (Super+Ctrl+S) binding, directly after it; no existing Super+Ctrl+Shift+G binding was present. Cheatsheet line: `super + ctrl + shift + g  gaming-tweak-tool (Steam, GameMode, game tweaks)`.
 
 ### Files Modified
 - `usr/bin/kiro-xfce-dpms-sleep-15` (new)
 - `etc/xdg/autostart/kiro-xfce-dpms-sleep-15.desktop` (new)
 - `usr/bin/kiro-xfce-print-applet-logout` (new)
 - `etc/xdg/autostart/kiro-xfce-print-applet-logout.desktop` (new)
+- `etc/skel/.config/xfce4/keybindings.txt`, `etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard-shortcuts.xml`
 
 ## 2026.12.13
 
