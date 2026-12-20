@@ -1,5 +1,30 @@
 # Changelog
 
+## 2026.12.20
+
+### What Changed
+- **The print queue applet now ends with the XFCE session.** system-config-printer's tray applet kept running after
+  logout. It was then the only process left in the old login, which stayed "closing" and kept the user's xfconfd (the
+  XFCE settings service) alive, so the next login could read stale XFCE settings. Reproduced on a Kiro 26.12.13 XFCE
+  install (QEMU); with the fix the old login closes, the user manager stops and the next login starts a fresh
+  xfconfd. The applet itself stays, so print jobs still show in the tray. Existing users get it on update (no skel
+  step). The same change is in the twin kiro-xfce-nemesis.
+
+### Technical Details
+- `usr/bin/kiro-xfce-print-applet-logout` starts from `/etc/xdg/autostart` (XFCE only), waits on
+  `xprop -root -spy` (exits when X goes away, the same pattern as kiro-xfce-resume-redraw) and then kills
+  `/usr/share/system-config-printer/applet.py` processes of the same user whose `/proc/<pid>/cgroup` equals the
+  helper's own, so only the applet of this login, never one of another session.
+- Chosen over a `Hidden=true` copy of `print-applet.desktop` in skel: that would reach only new users and drop the
+  applet. Editing `/etc/xdg/autostart/print-applet.desktop` is not possible (another package's file).
+- Test (VM kiro-release): before, after logout `session-N.scope` held only `applet.py` in State=closing and the old
+  xfconfd lived on; after, the old session is gone, and after a 25 s pause the next login has a new user manager and
+  xfconfd. A login within logind's 10 s stop delay keeps the user manager (and xfconfd) by design.
+
+### Files Modified
+- `usr/bin/kiro-xfce-print-applet-logout` (new)
+- `etc/xdg/autostart/kiro-xfce-print-applet-logout.desktop` (new)
+
 ## 2026.12.13
 
 ### What Changed
