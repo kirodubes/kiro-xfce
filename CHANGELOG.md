@@ -3,6 +3,12 @@
 ## 2026.12.20
 
 ### What Changed
+- **XFCE users who installed before 2026-11-27 now get screen sleep at 15 minutes too.** kiro-xfce ships DPMS sleep
+  15 since then, but only new users got it; existing users kept 30. Once per user, at an XFCE login, the old default
+  (blank 15 + sleep 30) becomes sleep 15, for AC and battery separately; a value the user chose stays. It matters
+  with a screen on a second GPU: the blank skips it, DPMS sleep reaches every screen. The same check
+  ohmychadwm-tweak-tool runs at ohmychadwm logins. Existing users get it on update. The same change is in the twin
+  kiro-xfce-nemesis.
 - **The print queue applet now ends with the XFCE session.** system-config-printer's tray applet kept running after
   logout. It was then the only process left in the old login, which stayed "closing" and kept the user's xfconfd (the
   XFCE settings service) alive, so the next login could read stale XFCE settings. Reproduced on a Kiro 26.12.13 XFCE
@@ -11,6 +17,12 @@
   step). The same change is in the twin kiro-xfce-nemesis.
 
 ### Technical Details
+- `usr/bin/kiro-xfce-dpms-sleep-15` starts from `/etc/xdg/autostart` (XFCE only), reads `blank-on-<power>` and
+  `dpms-on-<power>-sleep` with `xfconf-query` and sets the sleep to 15 only where they are 15 and 30. Marker
+  `${XDG_STATE_HOME:-~/.local/state}/kiro-xfce/dpms-sleep-15` (date) makes it one-time; when xfconfd can't be
+  reached (`xfconf-query -l` fails) no marker is written, so the next login tries again. Not in `kiro-xfce-session`:
+  that runs before xfconfd. Tested with a stand-in xfconf-query: AC 30 → 15, a battery value of 20 kept, the second
+  run changes nothing. Listed in Kiro-HQ's TEMPLATE_EXCLUSIONS (`/bin/sh`, silent, like kiro-xfce-resume-redraw).
 - `usr/bin/kiro-xfce-print-applet-logout` starts from `/etc/xdg/autostart` (XFCE only), waits on
   `xprop -root -spy` (exits when X goes away, the same pattern as kiro-xfce-resume-redraw) and then kills
   `/usr/share/system-config-printer/applet.py` processes of the same user whose `/proc/<pid>/cgroup` equals the
@@ -22,6 +34,8 @@
   xfconfd. A login within logind's 10 s stop delay keeps the user manager (and xfconfd) by design.
 
 ### Files Modified
+- `usr/bin/kiro-xfce-dpms-sleep-15` (new)
+- `etc/xdg/autostart/kiro-xfce-dpms-sleep-15.desktop` (new)
 - `usr/bin/kiro-xfce-print-applet-logout` (new)
 - `etc/xdg/autostart/kiro-xfce-print-applet-logout.desktop` (new)
 
