@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026.12.26
+
+### What Changed
+- **Super + Ctrl + Shift + V opens the Virtual Machine Tweak Tool** (Erik), next to G for the Gaming Tweak Tool. The app is on the Kiro ISO from its next
+  build. New users get the key; existing users keep their own shortcuts.
+
+### Technical Details
+- With Virtual Machine Tweak Tool Premium installed, the same key opens Premium.
+
+### Files Modified
+- `etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard-shortcuts.xml`
+- `etc/skel/.config/xfce4/keybindings.txt`
+
 ## 2026.12.23
 
 ### What Changed

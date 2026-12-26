@@ -143,5 +143,6 @@
   ctrl + Escape             xfdesktop --menu (desktop menu)
   ctrl + super + s          kiro-keybindings (this cheatsheet)
   ctrl + super + shift + g  gaming-tweak-tool (Steam, GameMode, game tweaks)
+  ctrl + super + shift + v  virtual-machine-tweak-tool (QEMU, VirtualBox)
   super + ctrl + l          archlinux-betterlockscreen (lock screen)
   super + k                 kiro-keybindings (this cheatsheet)
