@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026.12.30
+
+### What Changed
+- **A new Kiro no longer asks "Choose Preferred Application"** the first time you open a menu entry that needs a terminal, such as Kiro Assistant: it opens in
+  Alacritty (Erik), like all the shortcuts. For new users; existing users keep their own choice.
+
+### Technical Details
+- `TerminalEmulator` was `custom-TerminalEmulator`, which only exists after you make your own. `alacritty` comes with xfce4-settings.
+- Tested in a VM with a new user: the question appears with the old file, and Alacritty opens with the new one, from the menu and with `exo-open`.
+
+### Files Modified
+- `etc/skel/.config/xfce4/helpers.rc`
+
 ## 2026.12.26
 
 ### What Changed
