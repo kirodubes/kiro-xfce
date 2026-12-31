@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026.12.31
+
+### What Changed
+- **The XFCE menu is bigger** (Erik): all 13 Kiro Apps show without scrolling, and most descriptions can be read in full. For new users; existing users
+  keep their own size (drag the corner of the menu to change it).
+
+### Technical Details
+- Whisker menu `menu-width` 405 -> 700 and `menu-height` 641 -> 735.
+- Do not go above 737 high: Whisker does not shrink to the screen, so on a 1366x768 laptop the search box and the logout buttons fall off the bottom.
+  Tested in a VM with a new user at 1360x768.
+
+### Files Modified
+- `etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml`
+
 ## 2026.12.30
 
 ### What Changed
