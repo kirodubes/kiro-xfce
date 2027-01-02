@@ -1,5 +1,17 @@
 # Changelog
 
+## 2027.01.02
+
+### What Changed
+- **Super + Q closes the window in XFCE again**, and Super + Shift + Q still does too. For new users; existing users remove Shift + Super + Q once in Settings > Window Manager > Keyboard, and Super + Q works.
+
+### Technical Details
+- xfwm4 keeps one shortcut per action. Both keys were set as `close_window_key`, so only Shift + Super + Q worked. That one is now a command (`xdotool getactivewindow windowquit`).
+- Found by the monthly all-desktops test on picard, tested there with a fresh login, six presses out of six.
+
+### Files Modified
+- `etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard-shortcuts.xml`
+
 ## 2026.12.31
 
 ### What Changed

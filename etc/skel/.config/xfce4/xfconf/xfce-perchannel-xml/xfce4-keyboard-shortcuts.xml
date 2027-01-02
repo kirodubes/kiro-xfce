@@ -59,6 +59,7 @@
       <property name="&lt;Super&gt;v" type="string" value="pavucontrol"/>
       <property name="&lt;Primary&gt;&lt;Alt&gt;u" type="string" value="pavucontrol"/>
       <property name="&lt;Super&gt;Escape" type="string" value="xkill"/>
+      <property name="&lt;Shift&gt;&lt;Super&gt;q" type="string" value="xdotool getactivewindow windowquit"/>
       <property name="&lt;Super&gt;Return" type="string" value="alacritty"/>
       <property name="&lt;Shift&gt;&lt;Super&gt;Return" type="string" value="thunar"/>
       <property name="&lt;Super&gt;F1" type="string" value="vivaldi-stable"/>
@@ -220,7 +221,6 @@
       <property name="&lt;Primary&gt;F7" type="string" value="workspace_7_key"/>
       <property name="&lt;Primary&gt;&lt;Alt&gt;Home" type="string" value="move_window_prev_workspace_key"/>
       <property name="&lt;Super&gt;q" type="string" value="close_window_key"/>
-      <property name="&lt;Shift&gt;&lt;Super&gt;q" type="string" value="close_window_key"/>
       <property name="&lt;Primary&gt;&lt;Shift&gt;&lt;Alt&gt;Left" type="string" value="move_window_left_key"/>
       <property name="&lt;Alt&gt;F6" type="string" value="stick_window_key"/>
       <property name="&lt;Alt&gt;F10" type="string" value="maximize_window_key"/>
